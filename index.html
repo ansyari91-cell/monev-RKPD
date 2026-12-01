@@ -45,14 +45,22 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
-.header-logos-left {
+.header-logos-left,
+.header-logos-right {
   position: absolute;
   top: 50%;
-  left: 28px;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.header-logos-left {
+  left: 28px;
+}
+
+.header-logos-right {
+  right: 28px;
 }
 
 .header-logo-item {
@@ -65,7 +73,7 @@
 .header-text {
   max-width: 640px;
   margin: 0 auto;
-  padding: 0 180px; /* Ruang aman agar teks tengah tidak tertimpa logo di layar sedang */
+  padding: 0 220px; /* Ruang aman untuk 2 logo kiri & 2 logo kanan */
 }
 
     /* Panel Filter & Pencarian */
@@ -209,24 +217,36 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1280px) {
   header {
     flex-direction: column;
     padding: 1.75rem 1rem;
     min-height: auto;
   }
-  .header-logos-left {
+  .header-logos-left,
+  .header-logos-right {
     position: static;
     transform: none;
     justify-content: center;
-    margin-bottom: 0.85rem;
     gap: 12px;
   }
+  .header-logos-left {
+    margin-bottom: 0.75rem;
+  }
+  .header-logos-right {
+    margin-top: 0.85rem;
+  }
   .header-logo-item {
-    height: 54px;
+    height: 56px;
   }
   .header-text {
     padding: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .header-logo-item {
+    height: 48px;
   }
   .filter-card {
     grid-template-columns: 1fr;
@@ -247,6 +267,11 @@
   <div class="header-text">
     <h1>Portal Dokumen Monev RKPD</h1>
     <p>Arsip Digital Laporan Monitoring dan Evaluasi Pelaksanaan Rencana Kerja Pemerintah Daerah</p>
+  </div>
+
+   <div class="header-logos-right">
+    <img src="Kabupatentapin.png" alt="Kabupatentapin" class="header-logo-item" />
+    <img src="Bappelitbang.png" alt="Bappelitban" class="header-logo-item" />
   </div>
 </header>
 
