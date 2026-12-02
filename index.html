@@ -5,22 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Dokumen Monev RKPD</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
-:root {
-  --primary: #0f294a;
-  --primary-mid: #1d4ed8;
-  --primary-light: #eff6ff;
-  --gold: #eab308;
-  --gold-soft: #fef9c3;
-  --bg: #f4f6f9;
-  --card: #ffffff;
-  --text: #1e293b;
-  --muted: #475569;
-  --border: #e2e8f0;
-  --success-bg: #dcfce7;
-  --success-text: #166534;
-}
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+    }
 
     * {
       box-sizing: border-box;
@@ -29,18 +25,23 @@
     }
 
     body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-}
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
     /* Header / Banner */
     header {
-      background: linear-gradient(135deg, #0b1f3a 0%, var(--primary) 55%, var(--primary-mid) 100%);
-  border-bottom: 3px solid var(--gold);
-  box-shadow: 0 6px 20px rgba(15, 41, 74, 0.14);
-}
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 1.4rem 1.25rem 2.8rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      gap: 1rem;
+    }
 
     .header-logos-left {
       justify-self: start;
@@ -72,11 +73,11 @@
     }
 
     .header-text h1 {
-      font-family: 'Merriweather', Georgia, serif;
-  font-size: 1.7rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.01em;
+    }
 
     .header-text p {
       font-size: 0.95rem;
@@ -92,13 +93,16 @@
 
     /* Kartu Banner Tagline */
     .tagline-card {
-     background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
-  border: 1px solid #e6dec8;
-  border-top: 3px solid var(--gold);
-  border-radius: 12px;
-  padding: 0.9rem 1.5rem;
-  box-shadow: 0 8px 24px rgba(15, 41, 74, 0.06);
-}
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
 
     .tagline-logo {
       max-height: 115px;
@@ -110,12 +114,16 @@
 
     /* Panel Filter & Pencarian */
     .filter-card {
-     background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.2rem;
-  box-shadow: 0 6px 18px rgba(15, 41, 74, 0.05);
-}
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
 
     .filter-card input,
     .filter-card select {
@@ -130,18 +138,19 @@
     }
 
     .filter-card input:focus,
-.filter-card select:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-}
+    .filter-card select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
 
     /* Tabel Dokumen */
     .table-wrapper {
-      border-radius: 12px;
-  border: 1px solid var(--border);
-  box-shadow: 0 6px 20px rgba(15, 41, 74, 0.05);
-}
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
 
     table {
       width: 100%;
@@ -151,9 +160,9 @@
     }
 
     thead {
-     background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
-  border-bottom: 2px solid #cbd5e1;
-}
+      background-color: #f1f5f9;
+      border-bottom: 2px solid var(--border);
+    }
 
     th {
       padding: 0.9rem 1rem;
@@ -162,19 +171,19 @@
       white-space: nowrap;
     }
 
-    td:first-child,
-td:nth-child(3) {
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-}
+    td {
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
 
-   tbody tr:hover {
-  background-color: #f8fafc;
-}
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
 
-    tbody tr {
-  transition: background-color 0.18s ease;
-}
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
 
     /* Badge & Tombol */
     .badge {
@@ -204,16 +213,21 @@ td:nth-child(3) {
     }
 
     .btn-link {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
-  box-shadow: 0 2px 6px rgba(15, 41, 74, 0.2);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
 
     .btn-link:hover {
-     transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(15, 41, 74, 0.28);
-  filter: brightness(1.05);
-}
+      background-color: #1e40af;
+    }
 
     .empty-state {
       text-align: center;
