@@ -93,25 +93,33 @@
 
     /* Kartu Banner Tagline */
     .tagline-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 1.25rem;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-    }
-
-    .tagline-logo {
-      max-height: 115px;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #eab308;
+  border-radius: 12px;
+  padding: 0.85rem 1.5rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  box-shadow: 0 6px 18px rgba(15, 41, 74, 0.05);
+}
+.tagline-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.tagline-logo {
+  max-height: 96px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
     /* Panel Filter & Pencarian */
     .filter-card {
       background: var(--card);
@@ -287,10 +295,10 @@
         line-height: 1.4;
       }
       .tagline-card {
-        padding: 0.6rem 0.9rem;
+        padding: 0.7rem 1rem;
       }
       .tagline-logo {
-        max-height: 75px;
+        max-height: 68px;
       }
       .filter-card {
         grid-template-columns: 1fr;
@@ -320,12 +328,13 @@
   <main class="container">
     <!-- Banner Logo Tagline -->
     <section class="tagline-card" aria-label="Tagline Daerah">
-      <img
-        src="majubanuanyabaimanwarganya.png"
-        alt="Maju Banuanya Baiman Warganya"
-        class="tagline-logo"
-      />
-    </section>
+  <span class="tagline-eyebrow">Semangat Pembangunan Daerah</span>
+  <img
+    src="majubanuanyabaimanwarganya.png"
+    alt="Maju Banuanya Baiman Warganya"
+    class="tagline-logo"
+  />
+</section>
 
     <!-- Filter & Pencarian -->
     <section class="filter-card" aria-label="Filter Dokumen">
