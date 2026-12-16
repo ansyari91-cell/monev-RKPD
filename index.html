@@ -498,7 +498,7 @@
           </tr>
            <!-- BARIS DOKUMEN 11 -->
           <tr data-tahun="2025" data-periode="Triwulan IV">
-            <td>11</td>
+            <td>10</td>
             <td>
               <span class="doc-title">Laporan Hasil Evaluasi RKPD Triwulan IV Tahun 2025</span>
               <span class="doc-sub">Rekapitulasi Capaian Kinerja Program & Realisasi Anggaran SKPD (XLSX / PDF)</span>
@@ -560,6 +560,8 @@
     searchInput.addEventListener('input', filterDocuments);
     tahunFilter.addEventListener('change', filterDocuments);
     periodeFilter.addEventListener('change', filterDocuments);
+    // Jalankan sekali saat halaman dibuka agar nomor urut selalu rapi otomatis
+    filterDocuments();
   </script>
 
 </body>
