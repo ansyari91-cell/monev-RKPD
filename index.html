@@ -5,6 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Dokumen Monev RKPD</title>
   <style>
+    /* Baris Informasi & Tombol Paginasi */
+    .table-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      background-color: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      padding: 0.38rem 0.72rem;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #1e293b;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .page-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
     :root {
       --primary: #1e3a8a;
       --primary-light: #eff6ff;
@@ -511,8 +561,9 @@
         </tbody>
       </table>
 
-      <div id="emptyState" class="empty-state">
-        Tidak ada dokumen yang sesuai dengan kata kunci atau filter yang dipilih.
+      <div id="paginationBar" class="table-footer-bar">
+        <span id="pageInfo">Menampilkan dokumen</span>
+        <div id="paginationControls" class="pagination-controls"></div>
       </div>
     </section>
   </main>
@@ -523,45 +574,133 @@
   </footer>
 
   <!-- Script Pencarian & Filter Sederhana -->
-  <script>
+ <script>
     const searchInput = document.getElementById('searchInput');
     const tahunFilter = document.getElementById('tahunFilter');
     const periodeFilter = document.getElementById('periodeFilter');
-    const rows = document.querySelectorAll('#docBody tr');
+    const rows = Array.from(document.querySelectorAll('#docBody tr'));
     const emptyState = document.getElementById('emptyState');
+    const paginationBar = document.getElementById('paginationBar');
+    const pageInfo = document.getElementById('pageInfo');
+    const paginationControls = document.getElementById('paginationControls');
 
-    function filterDocuments() {
+    const ITEMS_PER_PAGE = 10;
+    let currentPage = 1;
+
+    function getMatchingRows() {
       const keyword = searchInput.value.toLowerCase().trim();
       const selectedTahun = tahunFilter.value;
       const selectedPeriode = periodeFilter.value;
-      let visibleCount = 0;
 
-      rows.forEach((row) => {
+      return rows.filter((row) => {
         const text = row.innerText.toLowerCase();
         const rowTahun = row.getAttribute('data-tahun');
         const rowPeriode = row.getAttribute('data-periode');
 
-        const matchKeyword = text.includes(keyword);
+        const matchKeyword = !keyword || text.includes(keyword);
         const matchTahun = !selectedTahun || rowTahun === selectedTahun;
         const matchPeriode = !selectedPeriode || rowPeriode === selectedPeriode;
 
-        if (matchKeyword && matchTahun && matchPeriode) {
+        return matchKeyword && matchTahun && matchPeriode;
+      });
+    }
+
+    function renderTable() {
+      const matched = getMatchingRows();
+      const totalMatched = matched.length;
+      const totalPages = Math.max(1, Math.ceil(totalMatched / ITEMS_PER_PAGE));
+
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      const endIndex = startIndex + ITEMS_PER_PAGE;
+
+      // Sembunyikan semua baris terlebih dahulu
+      rows.forEach((row) => {
+        row.style.display = 'none';
+      });
+
+      // Tampilkan hanya 10 baris pada halaman aktif & beri nomor urut berurutan
+      matched.forEach((row, index) => {
+        if (index >= startIndex && index < endIndex) {
           row.style.display = '';
-          visibleCount++;
-          row.cells[0].textContent = visibleCount; // Perbarui nomor urut otomatis
-        } else {
-          row.style.display = 'none';
+          row.cells[0].textContent = index + 1;
         }
       });
 
-      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      if (totalMatched === 0) {
+        emptyState.style.display = 'block';
+        paginationBar.style.display = 'none';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      paginationBar.style.display = 'flex';
+
+      const shownStart = startIndex + 1;
+      const shownEnd = Math.min(endIndex, totalMatched);
+      pageInfo.textContent = `Menampilkan ${shownStart}–${shownEnd} dari ${totalMatched} dokumen (Halaman ${currentPage} dari ${totalPages})`;
+
+      renderPaginationButtons(totalPages);
     }
 
-    searchInput.addEventListener('input', filterDocuments);
-    tahunFilter.addEventListener('change', filterDocuments);
-    periodeFilter.addEventListener('change', filterDocuments);
-    // Jalankan sekali saat halaman dibuka agar nomor urut selalu rapi otomatis
-    filterDocuments();
+    function renderPaginationButtons(totalPages) {
+      paginationControls.innerHTML = '';
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'page-btn';
+      prevBtn.textContent = 'Sebelumnya';
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderTable();
+          document.querySelector('.table-wrapper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+      paginationControls.appendChild(prevBtn);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.type = 'button';
+        pageBtn.className = `page-btn${i === currentPage ? ' active' : ''}`;
+        pageBtn.textContent = String(i);
+        pageBtn.addEventListener('click', () => {
+          currentPage = i;
+          renderTable();
+          document.querySelector('.table-wrapper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        paginationControls.appendChild(pageBtn);
+      }
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'page-btn';
+      nextBtn.textContent = 'Berikutnya';
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.addEventListener('click', () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderTable();
+          document.querySelector('.table-wrapper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+      paginationControls.appendChild(nextBtn);
+    }
+
+    function handleFilterChange() {
+      currentPage = 1;
+      renderTable();
+    }
+
+    searchInput.addEventListener('input', handleFilterChange);
+    tahunFilter.addEventListener('change', handleFilterChange);
+    periodeFilter.addEventListener('change', handleFilterChange);
+
+    renderTable();
   </script>
 
 </body>
