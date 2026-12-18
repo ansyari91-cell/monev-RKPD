@@ -102,10 +102,12 @@
       padding: 0 1rem;
     }
 
-    /* Kartu Banner Tagline */
+  /* Kartu Tagline Transparan */
     .tagline-card {
-      background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
-      border: 1px solid #e2e8f0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 253, 247, 0.78) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       border-top: 3px solid #eab308;
       border-radius: 12px;
       padding: 0.9rem 1.5rem;
@@ -115,7 +117,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.05);
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.08);
     }
 
     .tagline-eyebrow {
@@ -135,13 +137,15 @@
       display: block;
     }
 
-    /* Panel Filter & Pencarian */
+   /* Panel Filter Transparan */
     .filter-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       border-radius: 10px;
       padding: 1.15rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
       gap: 0.85rem;
@@ -156,7 +160,7 @@
       border-radius: 6px;
       font-size: 0.9rem;
       color: var(--text);
-      background-color: #fff;
+      background-color: rgba(255, 255, 255, 0.9);
       transition: border-color 0.2s;
     }
 
@@ -166,13 +170,15 @@
       border-color: var(--accent);
     }
 
-    /* Tabel Dokumen */
+    /* Tabel Dokumen Transparan */
     .table-wrapper {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       border-radius: 10px;
       overflow-x: auto;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
     table {
@@ -183,7 +189,7 @@
     }
 
     thead {
-      background-color: #f1f5f9;
+      background-color: rgba(241, 245, 249, 0.85);
       border-bottom: 2px solid var(--border);
     }
 
@@ -201,7 +207,7 @@
     }
 
     tbody tr:hover {
-      background-color: #f8fafc;
+      background-color: rgba(248, 250, 252, 0.75);
     }
 
     tbody tr:last-child td {
@@ -267,7 +273,7 @@
       justify-content: space-between;
       gap: 0.75rem;
       padding: 0.9rem 1rem;
-      background-color: #f8fafc;
+      background-color: rgba(248, 250, 252, 0.82);
       border-top: 1px solid var(--border);
       font-size: 0.86rem;
       color: var(--muted);
