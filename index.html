@@ -103,10 +103,10 @@
     }
 
   /* Kartu Tagline Transparan */
-   .tagline-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 253, 247, 0.55) 100%);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+  .tagline-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 253, 247, 0.3) 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 255, 0.7);
       border-top: 3px solid #eab308;
       border-radius: 12px;
@@ -139,7 +139,7 @@
 
    /* Panel Filter Transparan */
     .filter-card {
-      background: rgba(255, 255, 255, 0.50);
+      background: rgba(255, 255, 255, 0.25);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 255, 0.7);
@@ -172,8 +172,8 @@
 
     /* Tabel Dokumen Transparan */
    .table-wrapper {
-      background: rgba(255, 255, 255, 0.45);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 255, 0.7);
       border-radius: 10px;
@@ -257,7 +257,12 @@
     .btn-link:hover {
       background-color: #1e40af;
     }
-
+.doc-title,
+.doc-sub,
+th,
+td {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
     .empty-state {
       text-align: center;
       padding: 2.5rem 1rem;
